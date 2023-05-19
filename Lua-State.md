@@ -1,4 +1,4 @@
-## Creating a Lua state
+# Creating a Lua state
 To create a Lua state, you can use any of the constructor overloads of the `Lua` type.  
 They allow you to specify the culture, allocator, and even allow you to customize the way values are marshaled to and from Lua.
 ```cs
@@ -17,7 +17,7 @@ There are a bunch of `Lua` instance methods that allow running Lua code:
 - `Evaluate()` - executes the specified code and returns any values Lua returned (`Evaluate<T>()` can be used for a single value)
 - `Compile()` - compiles the specified code and returns it as a `LuaFunction`, allowing for efficient execution at a later point
 
-### Examples:
+#### Examples:
 ```cs
 using (var lua = new Lua())
 {
@@ -57,7 +57,7 @@ using (var function = lua.Compile("x = x + 1 return x"))
 - `TryGetGlobal<T>()` and `SetGlobal<T>`
 - `Globals` - returns a `LuaTable` for global variables
 
-### Examples:
+#### Examples:
 ```cs
 lua.SetGlobal("x", 42);
 
@@ -73,4 +73,26 @@ Console.WriteLine(hasX); // True
 
 var globalCount = lua.Globals.Count();
 Console.WriteLine(globalCount); // 1
+```
+
+## Libraries
+Lua has many useful standard libraries. See [Lua manual](https://www.lua.org/manual/5.4/manual.html#6).
+
+Laylua exposes these standard libraries under `LuaLibraries.Standard`.  
+E.g. `LuaLibraries.Standard.Math` is the [mathematical functions library](https://www.lua.org/manual/5.4/manual.html#6.7).
+
+Laylua represents both these standard libraries as well as any custom libraries using the `ILuaLibrary` interface, which provides opening/closing capabilities for the specified `Lua` instance.
+
+#### Examples:
+Opening all standard libraries:
+```cs
+lua.OpenStandardLibraries();
+```
+Getting the value of $\pi$ from Lua:
+```cs
+lua.OpenLibrary(LuaLibraries.Standard.Math);
+
+var pi = lua.Evaluate<double>("return math.pi");
+
+Console.WriteLine(pi); // 3.141592653589793
 ```
