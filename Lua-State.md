@@ -76,12 +76,12 @@ Console.WriteLine(globalCount); // 1
 ```
 
 ## Libraries
-Lua has many useful standard libraries. See [Lua manual](https://www.lua.org/manual/5.4/manual.html#6).
+Lua offers a wide range of useful standard libraries. See [Lua manual](https://www.lua.org/manual/5.4/manual.html#6).
 
-Laylua exposes these standard libraries under `LuaLibraries.Standard`.  
-E.g. `LuaLibraries.Standard.Math` is the [mathematical functions library](https://www.lua.org/manual/5.4/manual.html#6.7).
+Laylua exposes these standard libraries through the `LuaLibraries.Standard` nested static type.  
+For example, the [mathematical functions library](https://www.lua.org/manual/5.4/manual.html#6.7) can be accessed via `LuaLibraries.Standard.Math`.
 
-Laylua represents both these standard libraries as well as any custom libraries using the `ILuaLibrary` interface, which provides opening/closing capabilities for the specified `Lua` instance.
+Laylua utilizes the `ILuaLibrary` interface to handle both standard libraries and custom libraries. This interface enables the opening and closing functionalities for the specified Lua instance, allowing you to manage the accessibility of libraries dynamically.
 
 #### Examples:
 Opening all standard libraries:
@@ -95,4 +95,16 @@ lua.OpenLibrary(LuaLibraries.Standard.Math);
 var pi = lua.Evaluate<double>("return math.pi");
 
 Console.WriteLine(pi); // 3.141592653589793
+```
+
+## Exceptions
+When it comes to `Lua` and its related entities, they follow the standard usage of exceptions such as `ArgumentException` or `InvalidOperationException`. However, there are specific exception types designed for handling failures in Lua interactions.
+
+- `LuaException` serves as the base exception type that is thrown when an error occurs during Lua interaction.
+
+- `LuaPanicException` is the exception type used when an error happens in an unprotected environment and Lua triggers the panic handler. This type of exception is commonly associated with user code issues, although not always, and by default, it causes Lua to terminate the application. Laylua uses a customized panic handler that prevents the application from terminating and instead raises the exception. This behavior applies to both Windows and Unix systems.
+
+#### Examples:
+```cs
+lua.Execute("return x.y"); // LuaException: [string "?"]:1: attempt to index a nil value (global 'x')
 ```
