@@ -1,4 +1,4 @@
-# Creating a Lua state
+## Creating a Lua state
 To create a Lua state, you can use any of the constructor overloads of the `Lua` type.  
 They allow you to specify the culture, allocator, and even allow you to customize the way values are marshaled to and from Lua.
 ```cs
@@ -17,7 +17,7 @@ There are a bunch of `Lua` instance methods that allow running Lua code:
 - `Evaluate()` - executes the specified code and returns any values Lua returned (`Evaluate<T>()` can be used for a single value)
 - `Compile()` - compiles the specified code and returns it as a `LuaFunction`, allowing for efficient execution at a later point
 
-#### Examples:
+#### Examples
 ```cs
 using (var lua = new Lua())
 {
@@ -57,7 +57,7 @@ using (var function = lua.Compile("x = x + 1 return x"))
 - `TryGetGlobal<T>()` and `SetGlobal<T>`
 - `Globals` - returns a `LuaTable` for global variables
 
-#### Examples:
+#### Examples
 ```cs
 lua.SetGlobal("x", 42);
 
@@ -83,7 +83,7 @@ For example, the [mathematical functions library](https://www.lua.org/manual/5.4
 
 Laylua utilizes the `ILuaLibrary` interface to handle both standard libraries and custom libraries. This interface enables the opening and closing functionalities for the specified Lua instance, allowing you to manage the accessibility of libraries dynamically.
 
-#### Examples:
+#### Examples
 Opening all standard libraries:
 ```cs
 lua.OpenStandardLibraries();
@@ -104,7 +104,7 @@ When it comes to `Lua` and its related entities, they follow the standard usage 
 
 - `LuaPanicException` is the exception type used when an error happens in an unprotected environment and Lua triggers the panic handler. This type of exception is commonly associated with user code issues, although not always, and by default, it causes Lua to terminate the application. Laylua uses a customized panic handler that prevents the application from terminating and instead raises the exception. This behavior applies to both Windows and Unix systems.
 
-#### Examples:
+#### Examples
 ```cs
 lua.Execute("return x.y"); // LuaException: [string "?"]:1: attempt to index a nil value (global 'x')
 ```
