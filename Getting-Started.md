@@ -7,3 +7,10 @@
   - `Laylua.Moon.lua_State` passed using a pointer is required by every Lua C API method
 
   Throughout this wiki, the term "Lua state" will generally refer to `Laylua.Lua`, unless specified otherwise.
+
+## Namespaces
+There are two main namespaces Laylua uses:
+- `Laylua`
+- `Laylua.Moon`
+
+`Laylua` contains the high-level library code, while `Laylua.Moon` contains the low-level library code, including the Lua C API.
