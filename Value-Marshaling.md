@@ -387,7 +387,7 @@ public class MyClassUserDataDecriptor : CallbackBasedUserDataDescriptor
     <blockquote>
     Tables, functions, threads, and (full) userdata values are objects: variables do not actually contain these values, only references to them. Assignment, parameter passing, and function returns always manipulate references to such values; these operations do not imply any kind of copy.
     </blockquote>
-    Laylua follows the same principal and marshals <i>tables</i>, <i>functions</i>, <i>full userdata</i>, and <i>threads</i> as the types specified in the table. All these types share the base type <code>Laylua.LuaReference</code> which represents the reference to the object within the Lua registry. The <code>LuaReference</code> implements the <code>IDisposable</code> interface and when disposed releases the reference to the object within Lua. The object itself becomes eligible for garbage collection when neither you nor Lua have any remaining references to it.
+    Laylua follows the same principal and marshals <i>tables</i>, <i>functions</i>, <i>full userdata</i>, and <i>threads</i> as the types specified in the table. All these types share the base type <code>Laylua.LuaReference</code> which represents the reference to the object within the Lua registry. <code>LuaReference</code> implements <code>IDisposable</code> and when disposed releases the reference to the object within Lua. The object itself becomes eligible for garbage collection when neither you nor Lua have any remaining references to it.
 </p>
 <hr>
 
