@@ -379,7 +379,7 @@ public class MyClassUserDataDecriptor : CallbackBasedUserDataDescriptor
 </table>
 <p>
     <a id="marshaling-luastring-fn"></a>
-    <sup>1</sup> <code>Laylua.Moon.LuaString</code> is an unsafe structure representing a pointer to a Lua C string and its length. It can be used to avoid allocatating a new string instance. However, it requires careful handling, as explained in <a href="https://www.lua.org/manual/5.4/manual.html#4.1.3">Lua manual</a>.
+    <sup>1</sup> <code>Laylua.Moon.LuaString</code> is an unsafe structure representing a pointer to a Lua C string and its length. It can be used to avoid allocating a new string instance. However, it requires careful handling, as explained in <a href="https://www.lua.org/manual/5.4/manual.html#4.1.3">Lua manual</a>.
 </p>
 <p>
     <a id="marshaling-luareference-fn"></a>
