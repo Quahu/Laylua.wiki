@@ -13,4 +13,4 @@ There are two main namespaces Laylua uses:
 - `Laylua`
 - `Laylua.Moon`
 
-`Laylua` contains the high-level library code, while `Laylua.Moon` contains the low-level library code, including the Lua C API.
+`Laylua` contains the high-level library code, while `Laylua.Moon` contains the low-level library code, including the Lua C API. Besides sandboxing features, which live under the `Laylua.Moon` namespace, caution should be exercised whenever you are accessing components from the `Laylua.Moon` namespace as they require understanding of both Lua and this library.
